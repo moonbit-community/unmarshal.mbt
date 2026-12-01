@@ -4,6 +4,7 @@
 /// Contains metadata about the marshaled data including magic number for
 /// format validation, data length, and platform-specific size information.
 /// 
+#derive(Debug, Eq, ToJson)
 pub(all) struct MarshalHeader {
   /// Format identifier (0x8495A6BE or 0x8495A6BF)  
   magic : UInt32
@@ -15,7 +16,7 @@ pub(all) struct MarshalHeader {
   size_32 : Int32
   /// Size of integers/pointers on 64-bit platforms
   size_64 : Int32
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 #deprecated
@@ -38,6 +39,7 @@ pub extend MarshalHeader with ToJson::{to_json}
 /// 
 /// ## Variants
 /// 
+#derive(Debug, Eq, ToJson, Hash)
 pub(all) enum MarshalValue {
   /// OCaml integers (31-bit on 32-bit, 63-bit on 64-bit platforms)  
   MInt(Int32)
@@ -58,7 +60,7 @@ pub(all) enum MarshalValue {
   /// Objects are automatically registered in a shared object table during parsing
   /// to handle OCaml's object sharing and cyclic reference support.
   // MShared(Int) // Shared reference (currently resolved immediately during decoding)
-} derive(Debug, Eq, ToJson, Hash)
+}
 
 ///|
 #deprecated

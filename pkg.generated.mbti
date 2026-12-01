@@ -3,6 +3,7 @@ package "bobzhang/unmarshal"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -10,13 +11,14 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct MarshalHeader {
-  magic : UInt
-  data_len : Int
-  num_objects : Int
-  size_32 : Int
-  size_64 : Int
-} derive(Eq, ToJson, @debug.Debug)
+  magic : UInt32
+  data_len : Int32
+  num_objects : Int32
+  size_32 : Int32
+  size_64 : Int32
+}
 #deprecated
 pub fn MarshalHeader::equal(Self, Self) -> Bool
 #deprecated
@@ -24,25 +26,26 @@ pub fn MarshalHeader::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn MarshalHeader::output(Self, &Logger) -> Unit
 #deprecated
-pub fn MarshalHeader::to_json(Self) -> Json
+pub fn MarshalHeader::to_json(Self) -> @json.Json
 #deprecated
 pub fn MarshalHeader::to_repr(Self) -> @debug.Repr
 #deprecated
 pub fn MarshalHeader::to_string(Self) -> String
 pub impl Show for MarshalHeader
 
+#derive(Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum MarshalValue {
-  MInt(Int)
+  MInt(Int32)
   MString(Bytes)
   MFloat(Double)
   MDoubleArray(Array[Double])
-  MBlock(tag~ : Int, Array[MarshalValue])
+  MBlock(tag~ : Int32, Array[MarshalValue])
   MCustom(String, Bytes)
-} derive(Eq, Hash, ToJson, @debug.Debug)
+}
 #deprecated
 pub fn MarshalValue::equal(Self, Self) -> Bool
 #deprecated
-pub fn MarshalValue::hash(Self) -> Int
+pub fn MarshalValue::hash(Self) -> Int32
 #deprecated
 pub fn MarshalValue::hash_combine(Self, Hasher) -> Unit
 #deprecated
@@ -50,7 +53,7 @@ pub fn MarshalValue::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn MarshalValue::output(Self, &Logger) -> Unit
 #deprecated
-pub fn MarshalValue::to_json(Self) -> Json
+pub fn MarshalValue::to_json(Self) -> @json.Json
 #deprecated
 pub fn MarshalValue::to_repr(Self) -> @debug.Repr
 #deprecated

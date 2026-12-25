@@ -28,7 +28,7 @@ fn add_value_to_dot(builder : @dot.DotBuilder, value : MarshalValue) -> String {
     MString(bytes) => {
       let id = builder.fresh_id()
       // Try to show as string, truncate if too long
-      let s = bytes.to_string()
+      let s = Show::to_string(bytes)
       let label = if s.length() > 50 {
         // Manual truncation to avoid slice error handling
         let mut prefix = ""

@@ -260,7 +260,7 @@ pub fn DotBuilder::to_mermaid(self : DotBuilder) -> String {
 fn escape_dot_label(s : String) -> String {
   let mut result = ""
   for i = 0; i < s.length(); i = i + 1 {
-    let c = s.code_unit_at(i).to_int()
+    let c = s[i].to_int()
     match c {
       0x22 => result += "\\\"" // "
       0x5C => result += "\\\\" // \
@@ -343,7 +343,7 @@ fn rankdir_to_mermaid_direction(rankdir : String) -> String {
 fn escape_mermaid_text(s : String) -> String {
   let mut result = ""
   for i = 0; i < s.length(); i = i + 1 {
-    let c = s.code_unit_at(i).to_int()
+    let c = s[i].to_int()
     match c {
       0x26 => result += "&amp;" // &
       0x3C => result += "&lt;" // <

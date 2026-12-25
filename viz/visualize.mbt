@@ -33,7 +33,7 @@ fn add_value_to_dot(builder : @dot.DotBuilder, value : MarshalValue) -> String {
         // Manual truncation to avoid slice error handling
         let mut prefix = ""
         for i = 0; i < 50; i = i + 1 {
-          prefix += s.code_unit_at(i).to_int().unsafe_to_char().to_string()
+          prefix += s[i].to_int().unsafe_to_char().to_string()
         }
         "String: \{prefix}..."
       } else {
